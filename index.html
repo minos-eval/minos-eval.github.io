@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Minos | Evaluation you can audit for LLM-based software</title>
-<meta name="description" content="Minos is an evaluation framework for LLM-based applications. It drafts an evaluation pipeline from the artifacts you already have, checks its own LLM judges against human labels, and sends uncertain cases to people instead of guessing.">
+<title>Minos | Evaluator and quality gate for AI assistants</title>
+<meta name="description" content="Minos runs an AI assistant's test cases, grades the answers with code checks and an LLM judge, keeps the evidence and leaves people only what stays uncertain.">
 <meta name="theme-color" content="#24000A">
-<meta property="og:title" content="Minos | Evaluation you can audit for LLM-based software">
-<meta property="og:description" content="Cold-start evaluation pipelines, judges calibrated against human labels, confidence-based abstention and CI/CD quality gates for LLM-based apps.">
+<meta property="og:title" content="Minos | Evaluator and quality gate for AI assistants">
+<meta property="og:description" content="Minos runs an AI assistant's test cases, grades the answers with code checks and an LLM judge, keeps the evidence and leaves people only what stays uncertain.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://minoseval.com/">
-<meta property="og:image" content="https://minoseval.com/assets/minos-logo-1024.png">
+<meta property="og:url" content="https://minos-eval.github.io/">
+<meta property="og:image" content="https://minos-eval.github.io/assets/minos-logo-1024.png">
 <link rel="icon" type="image/svg+xml" href="assets/minos-logo-white-tile.svg">
 <link rel="apple-touch-icon" href="assets/minos-logo-1024.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -351,7 +351,7 @@
 
   /* Lifecycle */
   .lifecycle { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-  @media (min-width: 1024px) { .lifecycle { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .lifecycle { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 40px; } }
   .stage { position: relative; padding: 0 0 36px 44px; }
   .stage::before {
     content: ""; position: absolute; left: 13px; top: 30px; bottom: 0; width: 2px; background: var(--border);
@@ -523,7 +523,8 @@
   /* Team */
   .team { display: grid; gap: 40px; }
   @media (min-width: 900px) { .team { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; } }
-  .people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .person div { min-width: 0; overflow-wrap: anywhere; }
+.people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 12px; }
   .person { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
   .avatar {
     display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%;
@@ -630,7 +631,7 @@
         <li><a href="#problem">Problem</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#approach">Approach</a></li>
-        <li><a href="#modules">Modules</a></li>
+        <li><a href="#project">Project</a></li>
         <li><a href="#team">Team</a></li>
         <li><a href="#documents">Documents</a></li>
       </ul>
@@ -650,7 +651,7 @@
         <li><a href="#problem">Problem</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#approach">Approach</a></li>
-        <li><a href="#modules">Modules</a></li>
+        <li><a href="#project">Project</a></li>
         <li><a href="#team">Team</a></li>
         <li><a href="#documents">Documents</a></li>
         <li><a href="#contact">Contact us</a></li>
@@ -663,8 +664,8 @@
   <div class="container">
     <div class="hero-body">
       <div>
-        <h1>Know whether your LLM tools are <em>good enough</em> to ship, and to stay shipped.</h1>
-        <p class="lede">Minos is an evaluation framework for LLM-based applications. It drafts an evaluation pipeline from the artifacts you already have, checks its own LLM judges against human labels, and sends uncertain cases to people instead of guessing.</p>
+        <h1>Every AI must face its <em>judge.</em></h1>
+        <p class="lede">Minos is an evaluator and quality gate for your AI assistants. It runs your test cases, grades each answer with code checks and an LLM judge, keeps the evidence, and leaves people only what stays uncertain.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#contact">Talk to the team <svg class="i i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn-ghost" href="#how">See how it works</a>
@@ -728,7 +729,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">The problem</span>
         <h2 id="problem-title">Conventional tests assume a stable right answer. LLM apps rarely have one.</h2>
-        <p>Chatbots, code-review bots and test generators are now part of everyday software. Evaluating them breaks the assumptions that ordinary software testing relies on.</p>
+        <p>AI assistants now answer customers and act on their behalf. A fluent answer can even hide a tool call that never happened, so reading the text alone is not enough.</p>
       </div>
       <div class="problems">
         <div class="problem reveal">
@@ -752,36 +753,44 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">How it works</span>
-        <h2 id="how-title">One evaluation lifecycle, from first connection to production.</h2>
-        <p>The same evidence and decision structure is used before release and after it, so what you test and what you observe stay comparable.</p>
+        <h2 id="how-title">From a written test case to a verdict you can check.</h2>
+        <p>Every step is recorded, so two runs of the same suite stay comparable.</p>
       </div>
       <ol class="lifecycle">
         <li class="stage reveal">
           <span class="stage-num" aria-hidden="true">01</span>
-          <h3>Register</h3>
-          <p>Connect the app and the tools it can call through a common interface. Missing or incompatible information is rejected with an explanation.</p>
+          <h3>Write the case</h3>
+          <p>Question, reference answer and criteria. Every change makes a new version, and the old one stays as it was.</p>
         </li>
         <li class="stage reveal">
           <span class="stage-num" aria-hidden="true">02</span>
-          <h3>Induce</h3>
-          <p>No evaluation pipeline yet? Minos drafts one from your documentation, schemas, traces and past results.</p>
-          <div class="who"><span class="pill pill-neutral"><svg class="i" aria-hidden="true"><use href="#i-user-check"/></svg>Engineer approves</span></div>
+          <h3>Start the run</h3>
+          <p>Choose the assistant, the model and the judge. Runs are one-off or scheduled.</p>
         </li>
         <li class="stage reveal">
           <span class="stage-num" aria-hidden="true">03</span>
-          <h3>Evaluate</h3>
-          <p>Each case runs several times on a versioned dataset. Deterministic checks go first, then metrics, then LLM judges.</p>
+          <h3>Collect answers</h3>
+          <p>The answer, latency, tool calls and token usage come from the assistant’s API.</p>
         </li>
         <li class="stage reveal">
           <span class="stage-num" aria-hidden="true">04</span>
-          <h3>Gate</h3>
-          <p>After your conventional tests, the CI/CD pipeline asks Minos for a decision: pass, fail or manual review.</p>
+          <h3>Score them</h3>
+          <p>Code checks and an LLM judge assess each metric separately.</p>
         </li>
         <li class="stage reveal">
           <span class="stage-num" aria-hidden="true">05</span>
-          <h3>Monitor</h3>
-          <p>Privacy-filtered production traces are checked against approved rules. Confirmed failures become regression cases.</p>
-          <div class="who"><span class="pill pill-neutral"><svg class="i" aria-hidden="true"><use href="#i-user-check"/></svg>Engineer approves</span></div>
+          <h3>Label what is uncertain</h3>
+          <p>Only the answers the machine cannot be sure about come to a person.</p>
+        </li>
+        <li class="stage reveal">
+          <span class="stage-num" aria-hidden="true">06</span>
+          <h3>Reuse the labels</h3>
+          <p>When the same answer comes back, your label is remembered.</p>
+        </li>
+        <li class="stage reveal">
+          <span class="stage-num" aria-hidden="true">07</span>
+          <h3>Compare with baseline</h3>
+          <p>Every run appears next to the run you chose as your reference.</p>
         </li>
       </ol>
     </div>
@@ -793,7 +802,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">Inside an evaluation</span>
         <h2 id="order-title">Cheap and certain first. Model judges only where they are needed.</h2>
-        <p>Rules decide what rules can decide. LLM judges handle the semantic criteria that remain, and their verdicts only count when the confidence is high enough.</p>
+        <p>Code decides what code can decide. An LLM judge grades what needs judgment as pass, fail or unknown, one metric at a time.</p>
       </div>
       <div class="order">
         <div>
@@ -818,7 +827,7 @@
               <span class="step-ico"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg></span>
               <div>
                 <h3>3. LLM judges, for what is left</h3>
-                <p>Unresolved criteria are judged against the collected evidence. Each verdict gets a calibrated confidence value.</p>
+                <p>Unresolved criteria are judged against the collected evidence. When the judges cannot settle it, the case goes to a person.</p>
               </div>
             </li>
           </ol>
@@ -834,15 +843,15 @@
           </div>
         </div>
         <aside class="limits reveal" aria-labelledby="limits-title">
-          <h3 id="limits-title">Built-in limits</h3>
-          <p>Every evaluation configuration sets how much it is allowed to spend.</p>
+          <h3 id="limits-title">Acceptance targets</h3>
+          <p>Targets set for the system, to be verified by acceptance tests.</p>
           <dl>
-            <div><dt>0</dt><dd>LLM judge calls when every criterion can be decided deterministically</dd></div>
-            <div><dt>≤ 3</dt><dd>LLM judge calls per case, per run, by default</dd></div>
-            <div><dt>5</dt><dd>repeated runs per case by default, with pass, fail and review counts kept for each run</dd></div>
-            <div><dt>&lt; 60s</dt><dd>framework overhead for a 100-case job, excluding the app and model latency</dd></div>
+            <div><dt>0</dt><dd>LLM judge calls in a run with the judge turned off</dd></div>
+            <div><dt>≤ 3</dt><dd>judges per result: the first one and up to two more</dd></div>
+            <div><dt>5</dt><dd>runs at the same time without mixing cases, evidence or results</dd></div>
+            <div><dt>&lt; 60s</dt><dd>own processing time for a 100-case run, excluding the app and model latency</dd></div>
           </dl>
-          <p class="note">Design targets from the project specification.</p>
+          <p class="note">From the Requirements and Analysis Report, 17 December 2026.</p>
         </aside>
       </div>
     </div>
@@ -853,8 +862,8 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Our approach</span>
-        <h2 id="approach-title">Three things existing evaluation tools do not document.</h2>
-        <p>CI/CD gates and production monitoring are table stakes. These three are where Minos differs.</p>
+        <h2 id="approach-title">Three ideas behind Minos.</h2>
+        <p>A single overall score cannot tell you why. Minos keeps each metric separate, shows its evidence, and lets a fixed rule decide.</p>
       </div>
 
       <div class="diffs">
@@ -862,32 +871,32 @@
         <article class="diff">
           <div class="diff-copy reveal">
             <span class="eyebrow">01 · Cold start</span>
-            <h3>Start from the artifacts you already have.</h3>
-            <p>Most platforms expect you to arrive with a dataset and evaluators. Minos reads what the team already owns and proposes a first evaluation card, including what it could not figure out.</p>
+            <h3>Start from what you already have.</h3>
+            <p>Minos suggests metrics and checks from your test cases and the assistant’s tool catalog, and proposes metric sets from answers your experts labelled.</p>
             <ul class="checks">
-              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Proposes cases, methods, metrics and initial decision rules</li>
-              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Reports missing evidence and unsupported assumptions</li>
-              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Nothing runs until an evaluation engineer approves it</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Gives a short reason for every suggestion</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Shows data the assistant did not provide as unavailable, never as a fail</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>No suggestion is used until an evaluation engineer approves it</li>
             </ul>
           </div>
           <div class="panel reveal" role="img" aria-label="Illustration: documentation, schemas, traces and previous results produce a draft evaluation card that reports one missing item and waits for approval.">
-            <div class="panel-head"><strong>Draft evaluation card</strong><span class="illus">Illustrative</span></div>
+            <div class="panel-head"><strong>Metric proposal</strong><span class="illus">Illustrative</span></div>
             <div class="panel-body">
               <div class="artifacts">
-                <span class="artifact"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg>Documentation</span>
-                <span class="artifact"><svg class="i" aria-hidden="true"><use href="#i-braces"/></svg>I/O schemas</span>
-                <span class="artifact"><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg>Execution traces</span>
-                <span class="artifact"><svg class="i" aria-hidden="true"><use href="#i-history"/></svg>Previous results</span>
+                <span class="artifact"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg>Tool catalog</span>
+                <span class="artifact"><svg class="i" aria-hidden="true"><use href="#i-braces"/></svg>Test cases</span>
+                <span class="artifact"><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg>Labelled answers</span>
+                <span class="artifact"><svg class="i" aria-hidden="true"><use href="#i-history"/></svg>App rules</span>
               </div>
               <div class="flow-arrow"><svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg></div>
               <div class="draft">
-                <div class="draft-row"><span>Proposed cases</span><span class="mono">86</span></div>
+                <div class="draft-row"><span>Suggested metrics</span><span class="mono">6</span></div>
                 <div class="draft-row"><span>Deterministic checks</span><span class="mono">12</span></div>
-                <div class="draft-row"><span>Judge criteria</span><span>helpfulness, policy</span></div>
+                <div class="draft-row"><span>Judge criteria</span><span>correctness, language</span></div>
               </div>
               <div class="draft-missing">
                 <svg class="i i-sm" aria-hidden="true"><use href="#i-alert"/></svg>
-                <span>Missing: expected output schema for the <span class="mono">refund_status</span> tool.</span>
+                <span>Unavailable: this assistant does not report <span class="mono">sources</span>.</span>
               </div>
               <div class="draft-actions">
                 <span class="pill pill-neutral"><svg class="i" aria-hidden="true"><use href="#i-user-check"/></svg>Awaiting approval</span>
@@ -901,10 +910,10 @@
           <div class="diff-copy reveal">
             <span class="eyebrow">02 · Judge reliability</span>
             <h3>The judge is evaluated too.</h3>
-            <p>An LLM judge is treated as a component that can be wrong. Minos compares its decisions with expert labels, measures how consistent it is across repeated runs, and attaches a confidence value to every verdict.</p>
+            <p>An LLM judge is treated as a component that can be wrong. Minos compares it with expert labels metric by metric, and measures confidence from agreement between judges, never from the judge’s own claim.</p>
             <ul class="checks">
-              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Agreement with an expert-labeled set is reported, not assumed</li>
-              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Below the approved threshold, the system abstains</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Agreement, false alarms and missed errors are reported for each metric</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Confidence scoring with additional judges is planned for early 2027</li>
               <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Human overrides keep the original automated result</li>
             </ul>
           </div>
@@ -921,7 +930,7 @@
                 <div class="meter" aria-hidden="true"><span class="meter-fill" style="width:58%;background:var(--warning)"></span><span class="meter-th" style="left:70%"></span></div>
                 <div class="meter-legend"><span>confidence 0.58</span><span>threshold 0.70</span></div>
               </div>
-              <div class="agreement"><span>Judge consistency on #0157</span><span class="mono">2 of 5 runs agree</span></div>
+              <div class="agreement"><span>Judge agreement on #0157</span><span class="mono">2 of 3 judges agree</span></div>
             </div>
           </div>
         </article>
@@ -931,9 +940,9 @@
           <div class="diff-copy reveal">
             <span class="eyebrow">03 · Human-guided calibration</span>
             <h3>Spend expert time where it teaches the most.</h3>
-            <p>Instead of sampling cases at random, Minos ranks them by how informative or risky they are. Approved human decisions go back into the calibration set and the next round picks new cases.</p>
+            <p>Results Minos cannot decide on its own go to a review queue with the reason. A reviewer’s decision is stored next to the automatic result, and the label is reused when the same answer comes back.</p>
             <ul class="checks">
-              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Prioritizes low confidence, disagreement, inconsistency and risk</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Disagreements lead to a suggested fix of the metric definition</li>
               <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Reviewers see the input, output, tool calls, evidence and why the case was picked</li>
               <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Can ask a domain expert about a specific case</li>
             </ul>
@@ -946,7 +955,7 @@
                 <li><span><span class="q-name">#0211 Pet travel rules</span><span class="q-why">Inconsistent across 5 runs</span></span><span class="pill pill-review">Inconsistent</span></li>
                 <li><span><span class="q-name">#0098 Seat upgrade offer</span><span class="q-why">Low confidence · 0.64</span></span><span class="pill pill-info">Uncertain</span></li>
               </ol>
-              <div class="loop-note"><svg class="i i-sm" aria-hidden="true"><use href="#i-refresh"/></svg>Approved labels update the calibration set for the next round.</div>
+              <div class="loop-note"><svg class="i i-sm" aria-hidden="true"><use href="#i-refresh"/></svg>A label is asked once and then remembered.</div>
             </div>
           </div>
         </article>
@@ -954,50 +963,51 @@
     </div>
   </section>
 
-  <!-- Modules -->
-  <section class="section" id="modules" aria-labelledby="modules-title">
+  <!-- Project -->
+  <section class="section" id="project" aria-labelledby="project-title">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">Domain modules</span>
-        <h2 id="modules-title">One evaluation core, different kinds of LLM apps.</h2>
-        <p>Domain logic lives inside its module. Adding a new app type does not change the core evidence and decision structure.</p>
+        <span class="eyebrow">The project</span>
+        <h2 id="project-title">Name, links and current status.</h2>
+        <p>Everything about the project in one place. In Plato’s <em>Gorgias</em>, when the other judges are in doubt, Minos has the last word. In our system, that is the person reviewing.</p>
       </div>
       <div class="modules">
         <article class="module lead reveal">
           <div class="module-top">
             <span class="module-ico"><svg class="i" aria-hidden="true"><use href="#i-message"/></svg></span>
-            <span class="pill pill-info">Primary case study</span>
+            <span class="pill pill-info">Pronunciation</span>
           </div>
-          <h3>Chatbots</h3>
+          <h3>Minos <span class="mono">/ˈmiː.nos/</span></h3>
           <ul>
-            <li>Final responses and retrieval evidence</li>
-            <li>Clarification behavior</li>
-            <li>Single-tool and multi-tool calls</li>
-            <li>Tool coverage per case and per dataset</li>
+            <li>Say it “MEE-nos”, two syllables, stress on the first</li>
+            <li>In Turkish: “Mi-nos”</li>
+          </ul>
+          <p style="margin-top:18px"><button type="button" class="btn btn-primary" id="say-name" hidden>Listen</button></p>
+        </article>
+        <article class="module reveal">
+          <div class="module-top">
+            <span class="module-ico"><svg class="i" aria-hidden="true"><use href="#i-git"/></svg></span>
+            <span class="pill pill-neutral">Links</span>
+          </div>
+          <h3>Code and web</h3>
+          <ul>
+            <li><a href="https://github.com/minos-eval" target="_blank" rel="noopener">GitHub organization</a></li>
+            <li><a href="https://github.com/minos-eval/minos-eval.github.io" target="_blank" rel="noopener">Repository of this page</a></li>
+            <li><a href="https://github.com/minos-eval/website" target="_blank" rel="noopener">Repository of minoseval.com</a></li>
+            <li><a href="https://minoseval.com" target="_blank" rel="noopener">Product website: minoseval.com</a></li>
+            <li><a href="https://www.linkedin.com/company/minos-eval/" target="_blank" rel="noopener">LinkedIn</a></li>
           </ul>
         </article>
         <article class="module reveal">
           <div class="module-top">
-            <span class="module-ico"><svg class="i" aria-hidden="true"><use href="#i-pr"/></svg></span>
-            <span class="pill pill-neutral">Planned</span>
+            <span class="module-ico"><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg></span>
+            <span class="pill pill-neutral">17 Dec 2026</span>
           </div>
-          <h3>Code review</h3>
+          <h3>Status</h3>
           <ul>
-            <li>Issue detection and false-positive comments</li>
-            <li>Issue location and severity</li>
-            <li>Suggested actions</li>
-          </ul>
-        </article>
-        <article class="module reveal">
-          <div class="module-top">
-            <span class="module-ico"><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg></span>
-            <span class="pill pill-neutral">Planned</span>
-          </div>
-          <h3>Test generation</h3>
-          <ul>
-            <li>Generated tests compile and run</li>
-            <li>Tests stay stable across runs</li>
-            <li>Tests catch the intended behavior change</li>
+            <li><strong>Done:</strong> evaluation core and LLM judge, chatbot integration, dashboard, cold-start metrics and human labels</li>
+            <li><strong>In progress:</strong> evaluation assistant, hardening, partner deployment</li>
+            <li><strong>Planned:</strong> security evaluation, judge confidence, CI/CD gates and monitoring</li>
           </ul>
         </article>
       </div>
@@ -1008,64 +1018,68 @@
   <section class="section" id="compare" aria-labelledby="compare-title">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">Landscape</span>
-        <h2 id="compare-title">How Minos relates to existing tools.</h2>
-        <p>LangSmith, Braintrust, DeepEval, Phoenix and Ragas already cover datasets, judges, tracing and CI gates well. We reviewed their public documentation for the capabilities Minos focuses on.</p>
+        <span class="eyebrow">Why Minos</span>
+        <h2 id="compare-title">Why not just use a judge score?</h2>
+        <p>An overall score from one LLM looks clean, but it cannot tell you why.</p>
       </div>
       <div class="table-wrap reveal" role="region" aria-labelledby="compare-title" tabindex="0">
         <table>
           <thead>
             <tr>
               <th scope="col">Capability</th>
-              <th scope="col">LangSmith</th>
-              <th scope="col">Braintrust</th>
-              <th scope="col">DeepEval</th>
-              <th scope="col">Phoenix</th>
-              <th scope="col">Ragas</th>
+              <th scope="col">Grading by hand</th>
+              <th scope="col">One overall judge score</th>
+              <th scope="col">Eval library in your code</th>
               <th scope="col" class="us">Minos</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Document-based cold-start pipeline</th>
-              <td><span class="pill pill-neutral">Not documented</span></td>
-              <td><span class="pill pill-neutral">Not documented</span></td>
-              <td><span class="pill pill-neutral">Not documented</span></td>
-              <td><span class="pill pill-neutral">Not documented</span></td>
-              <td><span class="pill pill-neutral">Not documented</span></td>
-              <td class="us"><span class="pill pill-info">Planned</span></td>
+              <th scope="row">Works without touching the assistant’s code</th>
+              <td><span class="pill pill-pass">Yes</span></td>
+              <td><span class="pill pill-pass">Yes</span></td>
+              <td><span class="pill pill-fail">No</span></td>
+              <td class="us"><span class="pill pill-pass">Yes</span></td>
             </tr>
             <tr>
-              <th scope="row">Calibrated judge confidence</th>
-              <td><span class="pill pill-neutral">Not documented</span></td>
-              <td><span class="pill pill-neutral">Not documented</span></td>
-              <td><span class="pill pill-neutral">Not documented</span></td>
-              <td><span class="pill pill-neutral">Not documented</span></td>
-              <td><span class="pill pill-neutral">Not documented</span></td>
-              <td class="us"><span class="pill pill-info">Planned</span></td>
+              <th scope="row">Keeps up with every run</th>
+              <td><span class="pill pill-fail">No</span></td>
+              <td><span class="pill pill-pass">Yes</span></td>
+              <td><span class="pill pill-pass">Yes</span></td>
+              <td class="us"><span class="pill pill-pass">Yes</span></td>
             </tr>
             <tr>
-              <th scope="row">Confidence-based abstention and human review</th>
-              <td><span class="pill pill-review">Partial</span></td>
-              <td><span class="pill pill-review">Partial</span></td>
-              <td><span class="pill pill-neutral">Not documented</span></td>
-              <td><span class="pill pill-neutral">Not documented</span></td>
-              <td><span class="pill pill-neutral">Not documented</span></td>
-              <td class="us"><span class="pill pill-info">Planned</span></td>
+              <th scope="row">Each metric shows its own evidence</th>
+              <td><span class="pill pill-review">Depends on setup</span></td>
+              <td><span class="pill pill-fail">No</span></td>
+              <td><span class="pill pill-review">Depends on setup</span></td>
+              <td class="us"><span class="pill pill-pass">Yes</span></td>
             </tr>
             <tr>
-              <th scope="row">Human-guided evaluation improvement</th>
-              <td><span class="pill pill-neutral">Not documented</span></td>
-              <td><span class="pill pill-neutral">Not documented</span></td>
-              <td><span class="pill pill-neutral">Not documented</span></td>
-              <td><span class="pill pill-review">Partial</span></td>
-              <td><span class="pill pill-neutral">Not documented</span></td>
-              <td class="us"><span class="pill pill-info">Planned</span></td>
+              <th scope="row">Missing evidence can’t turn into a pass</th>
+              <td><span class="pill pill-review">Depends on setup</span></td>
+              <td><span class="pill pill-fail">No</span></td>
+              <td><span class="pill pill-review">Depends on setup</span></td>
+              <td class="us"><span class="pill pill-pass">Yes</span></td>
+            </tr>
+            <tr>
+              <th scope="row">People only see what stays uncertain</th>
+              <td><span class="pill pill-fail">No</span></td>
+              <td><span class="pill pill-fail">No</span></td>
+              <td><span class="pill pill-review">Depends on setup</span></td>
+              <td class="us"><span class="pill pill-pass">Yes</span></td>
+            </tr>
+            <tr>
+              <th scope="row">A label you give is reused in later runs</th>
+              <td><span class="pill pill-fail">No</span></td>
+              <td><span class="pill pill-fail">No</span></td>
+              <td><span class="pill pill-review">Depends on setup</span></td>
+              <td class="us"><span class="pill pill-pass">Yes</span></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="cmp-foot reveal">"Not documented" means the reviewed official documentation does not describe the capability; it does not prove absence. "Planned" describes project scope, not implementation status. DeepEval is listed together with Confident AI and Phoenix refers to Arize Phoenix.</p>
+      <p class="cmp-foot reveal">Compared with common ways of testing an assistant, not with specific products.</p>
     </div>
   </section>
 
@@ -1101,17 +1115,17 @@
     <div class="container team">
       <div class="reveal">
         <span class="eyebrow">Team</span>
-        <h2 id="team-title" style="margin-top:14px;font-size:clamp(28px,4vw,42px);font-weight:700">Built by researchers who study LLM evaluation.</h2>
+        <h2 id="team-title" style="margin-top:14px;font-size:clamp(28px,4vw,42px);font-weight:700">Five students and a supervisor.</h2>
         <p style="margin-top:16px;font-size:18px;color:var(--muted)">Minos is a senior design project in Computer Engineering at Bilkent University. It builds on our own preliminary study of LLM evaluation practice in software engineering.</p>
         <p style="margin-top:20px;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted)"><svg class="i i-sm" aria-hidden="true"><use href="#i-map"/></svg>Ankara, Türkiye</p>
       </div>
       <ul class="people reveal">
         <li class="person supervisor"><span class="avatar" aria-hidden="true">ET</span><div><strong>Eray Tüzün</strong><span>Supervisor</span></div></li>
-        <li class="person"><span class="avatar" aria-hidden="true">VK</span><div><strong>Veli Karakaya</strong><span>Team member</span></div></li>
-        <li class="person"><span class="avatar" aria-hidden="true">YK</span><div><strong>Yusuf Yiğit Korkmaz</strong><span>Team member</span></div></li>
-        <li class="person"><span class="avatar" aria-hidden="true">AK</span><div><strong>Alp Eren Köken</strong><span>Team member</span></div></li>
-        <li class="person"><span class="avatar" aria-hidden="true">SŞ</span><div><strong>Selman Şahin</strong><span>Team member</span></div></li>
-        <li class="person"><span class="avatar" aria-hidden="true">BP</span><div><strong>Barış Peksak</strong><span>Team member</span></div></li>
+        <li class="person"><span class="avatar" aria-hidden="true">VK</span><div><strong>Veli Karakaya</strong><span>Requirements, cold-start metrics, documentation</span><span><a href="mailto:veli.karakaya@ug.bilkent.edu.tr">veli.karakaya@ug.bilkent.edu.tr</a></span></div></li>
+        <li class="person"><span class="avatar" aria-hidden="true">YK</span><div><strong>Yusuf Yiğit Korkmaz</strong><span>Chatbot integration, CI/CD and monitoring</span><span><a href="mailto:yigit.korkmaz@ug.bilkent.edu.tr">yigit.korkmaz@ug.bilkent.edu.tr</a></span></div></li>
+        <li class="person"><span class="avatar" aria-hidden="true">AK</span><div><strong>Alp Eren Köken</strong><span>Evaluation core, LLM judge, deployment</span><span><a href="mailto:eren.koken@ug.bilkent.edu.tr">eren.koken@ug.bilkent.edu.tr</a></span></div></li>
+        <li class="person"><span class="avatar" aria-hidden="true">SŞ</span><div><strong>Selman Şahin</strong><span>Dashboard, quality checks</span><span><a href="mailto:selman.sahin@ug.bilkent.edu.tr">selman.sahin@ug.bilkent.edu.tr</a></span></div></li>
+        <li class="person"><span class="avatar" aria-hidden="true">BP</span><div><strong>Barış Peksak</strong><span>Evaluation assistant, security, demos</span><span><a href="mailto:baris.peksak@ug.bilkent.edu.tr">baris.peksak@ug.bilkent.edu.tr</a></span></div></li>
       </ul>
     </div>
   </section>
@@ -1121,10 +1135,60 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">CS491 documents</span>
-        <h2 id="documents-title">Project reports and meeting records.</h2>
+        <h2 id="documents-title">Reports, presentations and meeting records.</h2>
         <p>Documents submitted for CS491/492 Senior Design Project at Bilkent University.</p>
       </div>
-      <div class="docs-group reveal">
+      <div class="docs-group reveal" style="margin-top:16px">
+        <div class="docs-group-head">
+          <h3>Reports</h3>
+          <span>CS491 · Fall 2026</span>
+        </div>
+        <ul class="doc-list">
+          <li class="doc">
+            <span class="doc-ico" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <div>
+              <span class="doc-title">Requirements and Analysis Report</span>
+              <span class="doc-meta"><span class="mono">17 Dec 2026</span> · PDF, 54 pages, 7.2 MB</span>
+            </div>
+            <div class="doc-actions">
+              <a class="btn btn-primary" href="documents/cs491/Minos_Requirement_and_Analysis_Report.pdf" target="_blank" rel="noopener">View <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-ghost" href="documents/cs491/Minos_Requirement_and_Analysis_Report.pdf" download><svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg>Download</a>
+            </div>
+          </li>
+          <li class="doc">
+            <span class="doc-ico" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <div>
+              <span class="doc-title">Project Specification Document</span>
+              <span class="doc-meta"><span class="mono">1 Oct 2026</span> · PDF, 17 pages, 1.0 MB</span>
+            </div>
+            <div class="doc-actions">
+              <a class="btn btn-primary" href="documents/cs491/Minos_Project_Specification_Document.pdf" target="_blank" rel="noopener">View <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-ghost" href="documents/cs491/Minos_Project_Specification_Document.pdf" download><svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg>Download</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="docs-group reveal" style="margin-top:16px">
+        <div class="docs-group-head">
+          <h3>Presentations</h3>
+          <span>CS491 · Fall 2026</span>
+        </div>
+        <ul class="doc-list">
+          <li class="doc">
+            <span class="doc-ico" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <div>
+              <span class="doc-title">CS491 Demo Presentation</span>
+              <span class="doc-meta"><span class="mono">21 Dec 2026</span> · PDF, 5 slides; also as PowerPoint</span>
+            </div>
+            <div class="doc-actions">
+              <a class="btn btn-primary" href="documents/cs491/Minos_CS491_Demo_Presentation.pdf" target="_blank" rel="noopener">View <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-ghost" href="documents/cs491/Minos_CS491_Demo_Presentation.pdf" download><svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg>Download</a>
+              <a class="btn btn-ghost" href="documents/cs491/Minos_CS491_Demo_Presentation.pptx" download><svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg>PPTX</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="docs-group reveal" style="margin-top:16px">
         <div class="docs-group-head">
           <h3>Meeting minutes</h3>
           <span>CS491 · Fall 2026</span>
@@ -1152,7 +1216,7 @@
       <div class="contact reveal">
         <div>
           <h2 id="contact-title">Running an LLM tool and not sure how good it really is?</h2>
-          <p>Tell us what the tool does and how you evaluate it today. We are looking for teams who want to try Minos on a real application.</p>
+          <p>Tell us what your assistant does and how you evaluate it today. We are looking for teams who want to try Minos on a real application.</p>
         </div>
         <div class="contact-actions">
           <a class="btn btn-primary" href="mailto:veli.karakaya@ug.bilkent.edu.tr?subject=Minos%20inquiry"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email the team</a>
@@ -1221,7 +1285,20 @@
       if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
     });
 
-    // Scroll reveal; content stays visible without JS or IntersectionObserver.
+    // Name pronunciation, only where the browser can speak.
+  var say = document.getElementById("say-name");
+  if (say && "speechSynthesis" in window) {
+    say.hidden = false;
+    say.addEventListener("click", function () {
+      var u = new SpeechSynthesisUtterance("Minos");
+      u.lang = "tr-TR";
+      u.rate = 0.85;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    });
+  }
+
+  // Scroll reveal; content stays visible without JS or IntersectionObserver.
     var items = document.querySelectorAll(".reveal");
     if (!("IntersectionObserver" in window)) {
       items.forEach(function (el) { el.classList.add("in"); });
