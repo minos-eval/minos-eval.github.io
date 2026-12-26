@@ -257,6 +257,7 @@
     line-height: 1.04;
     color: #FFFFFF;
   }
+  .hero .say { margin-bottom: 14px; font-family: var(--font-mono); font-size: 15px; color: #D4D4D8; }
   .hero h1 em { font-style: normal; color: var(--primary); }
   .hero .lede { margin-top: 24px; max-width: 34em; font-size: 18px; color: #D4D4D8; }
   .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -485,6 +486,7 @@
   .module ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
   .module li { position: relative; padding-left: 18px; font-size: 15.5px; color: var(--muted); }
   .module li::before { content: ""; position: absolute; left: 2px; top: .65em; width: 6px; height: 6px; border-radius: 2px; background: var(--primary); }
+  @media (min-width: 900px) { .modules.two { grid-template-columns: 1fr 1fr; } }
   .modules-note { margin-top: 20px; font-size: 15px; color: var(--muted); max-width: 46rem; }
 
   /* Comparison */
@@ -664,6 +666,7 @@
   <div class="container">
     <div class="hero-body">
       <div>
+        <p class="say">Minos <span lang="und-fonipa">/ˈmiː.nos/</span></p>
         <h1>Every AI must face its <em>judge.</em></h1>
         <p class="lede">Minos is an evaluator and quality gate for your AI assistants. It runs your test cases, grades each answer with code checks and an LLM judge, keeps the evidence, and leaves people only what stays uncertain.</p>
         <div class="hero-ctas">
@@ -968,23 +971,11 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">The project</span>
-        <h2 id="project-title">Name, links and current status.</h2>
+        <h2 id="project-title">Links and current status.</h2>
         <p>Everything about the project in one place. In Plato’s <em>Gorgias</em>, when the other judges are in doubt, Minos has the last word. In our system, that is the person reviewing.</p>
       </div>
-      <div class="modules">
+      <div class="modules two">
         <article class="module lead reveal">
-          <div class="module-top">
-            <span class="module-ico"><svg class="i" aria-hidden="true"><use href="#i-message"/></svg></span>
-            <span class="pill pill-info">Pronunciation</span>
-          </div>
-          <h3>Minos <span class="mono">/ˈmiː.nos/</span></h3>
-          <ul>
-            <li>Say it “MEE-nos”, two syllables, stress on the first</li>
-            <li>In Turkish: “Mi-nos”</li>
-          </ul>
-          <p style="margin-top:18px"><button type="button" class="btn btn-primary" id="say-name" hidden>Listen</button></p>
-        </article>
-        <article class="module reveal">
           <div class="module-top">
             <span class="module-ico"><svg class="i" aria-hidden="true"><use href="#i-git"/></svg></span>
             <span class="pill pill-neutral">Links</span>
@@ -993,9 +984,7 @@
           <ul>
             <li><a href="https://github.com/minos-eval" target="_blank" rel="noopener">GitHub organization</a></li>
             <li><a href="https://github.com/minos-eval/minos-eval.github.io" target="_blank" rel="noopener">Repository of this page</a></li>
-            <li><a href="https://github.com/minos-eval/website" target="_blank" rel="noopener">Repository of minoseval.com</a></li>
             <li><a href="https://minoseval.com" target="_blank" rel="noopener">Product website: minoseval.com</a></li>
-            <li><a href="https://www.linkedin.com/company/minos-eval/" target="_blank" rel="noopener">LinkedIn</a></li>
           </ul>
         </article>
         <article class="module reveal">
@@ -1285,20 +1274,7 @@
       if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
     });
 
-    // Name pronunciation, only where the browser can speak.
-  var say = document.getElementById("say-name");
-  if (say && "speechSynthesis" in window) {
-    say.hidden = false;
-    say.addEventListener("click", function () {
-      var u = new SpeechSynthesisUtterance("Minos");
-      u.lang = "tr-TR";
-      u.rate = 0.85;
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(u);
-    });
-  }
-
-  // Scroll reveal; content stays visible without JS or IntersectionObserver.
+    // Scroll reveal; content stays visible without JS or IntersectionObserver.
     var items = document.querySelectorAll(".reveal");
     if (!("IntersectionObserver" in window)) {
       items.forEach(function (el) { el.classList.add("in"); });
